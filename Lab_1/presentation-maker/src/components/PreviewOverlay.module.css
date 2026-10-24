@@ -1,0 +1,30 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    background: #18202d;
+    color: white;
+}
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 16px;
+}
+.stage {
+    width: 100%;
+    flex-shrink: 0;
+    margin: auto 0;
+}
+.control {
+    display: contents;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}

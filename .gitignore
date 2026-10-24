@@ -1,2 +1,12 @@
 /Lab_1/presentation-maker/node_modules
 /Lab_1/versions.png
+guide.txt
+
+node_modules/
+dist/
+coverage/
+*.log
+*.tsbuildinfo
+.env
+.env.*
+!.env.example

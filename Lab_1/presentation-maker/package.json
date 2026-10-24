@@ -2,9 +2,9 @@
   "name": "presentation-maker",
   "version": "1.0.0",
   "type": "module",
-  "description": "First project on ts",
+  "description": "Редактор презентаций на TypeScript и React",
   "keywords": [
-    "Frontend"
+    "Веб-разработка"
   ],
   "repository": {
     "type": "git",
@@ -12,12 +12,22 @@
   },
   "license": "ISC",
   "author": "MiaChore",
-  "main": "index.js",
   "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
     "test": "vitest"
   },
   "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
     "tsx": "^4.23.13",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5",
     "vitest": "^5.0.0"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }

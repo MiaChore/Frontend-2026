@@ -2,13 +2,14 @@ import { describe, it, expect } from 'vitest';
 import { createPresentation, addTextObject, addImageObject, moveObject, 
     resizeObject, updateTextObjectStyle, removeObject} from '../index.js';
 
-describe('addTextObject', () => {
+describe('Добавление текстового объекта', () => {
     it('Должен добавлять текстовый объект на слайд', () => {
         const presentation = createPresentation('Моя презентация');
         expect(presentation.slides[0].objects.length).toBe(0);
-        const addedTextObject = addTextObject(presentation.slides[0], 
-            `Пепе шнеле`
-            , 10, 20, 200, 100, 'Arial', 16, 'black');
+        const addedTextObject = addTextObject(presentation.slides[0], {
+            content: 'Пепе шнеле', x: 10, y: 20, width: 200, height: 100,
+            fontFamily: 'Arial', fontSize: 16, fontColor: 'black',
+        });
         const textObject = addedTextObject.objects[0];
         expect(addedTextObject.objects).toHaveLength(1);
         expect(presentation.slides[0].objects).toHaveLength(0);
@@ -17,12 +18,13 @@ describe('addTextObject', () => {
     });
 });
 
-describe('addImageObject', () => {
+describe('Добавление изображения', () => {
     it('Должен добавлять изображение на слайд', () => {
         const presentation = createPresentation('Моя презентация');
         expect(presentation.slides[0].objects.length).toBe(0);
-        const addedImageObject = addImageObject(presentation.slides[0], 
-            '../../../versions.png', 10, 20, 200, 100);
+        const addedImageObject = addImageObject(presentation.slides[0], {
+            imageUrl: '../../../versions.png', x: 10, y: 20, width: 200, height: 100,
+        });
         const imageObject = addedImageObject.objects[0];
         expect(addedImageObject.objects).toHaveLength(1);
         expect(presentation.slides[0].objects).toHaveLength(0);
@@ -31,13 +33,15 @@ describe('addImageObject', () => {
     });
 });
 
-describe('moveObject', () => {
+describe('Перемещение объекта', () => {
     it('Должен перемещать объект в новую позицию на слайде', () => {
         const presentation = createPresentation('Моя презентация');
-        const slideWithText = addTextObject(presentation.slides[0],
-            'Пепе шнеле', 10, 20, 200, 100, 'Arial', 16, 'black');
+        const slideWithText = addTextObject(presentation.slides[0], {
+            content: 'Пепе шнеле', x: 10, y: 20, width: 200, height: 100,
+            fontFamily: 'Arial', fontSize: 16, fontColor: 'black',
+        });
         const textObject = slideWithText.objects[0];
-        const movedObject = moveObject(slideWithText, textObject.id, 50, 60);
+        const movedObject = moveObject(slideWithText, { objectId: textObject.id, newX: 50, newY: 60 });
         expect(slideWithText.objects[0].x).toBe(10);
         expect(slideWithText.objects[0].y).toBe(20);
         expect(movedObject.objects[0].x).toBe(50);
@@ -45,13 +49,15 @@ describe('moveObject', () => {
     });
 });
 
-describe('resizeObject', () => {
+describe('Изменение размера объекта', () => {
     it('Должен изменять размер объекта на слайде', () => {
         const presentation = createPresentation('Моя презентация');
-        const slideWithText = addTextObject(presentation.slides[0],
-            'Пепе шнеле', 10, 20, 200, 100, 'Arial', 16, 'black');
+        const slideWithText = addTextObject(presentation.slides[0], {
+            content: 'Пепе шнеле', x: 10, y: 20, width: 200, height: 100,
+            fontFamily: 'Arial', fontSize: 16, fontColor: 'black',
+        });
         const textObject = slideWithText.objects[0];
-        const resizedObject = resizeObject(slideWithText, textObject.id, 250, 150);
+        const resizedObject = resizeObject(slideWithText, { objectId: textObject.id, newWidth: 250, newHeight: 150 });
         expect(slideWithText.objects[0].width).toBe(200);
         expect(slideWithText.objects[0].height).toBe(100);
         expect(resizedObject.objects[0].width).toBe(250);
@@ -59,13 +65,17 @@ describe('resizeObject', () => {
     });
 });
 
-describe('updateTextObjectStyle', () => {
+describe('Изменение стиля текста', () => {
     it('Должен обновлять стиль текстового объекта на слайде', () => {
         const presentation = createPresentation('Моя презентация');
-        const slideWithText = addTextObject(presentation.slides[0],
-            'Пепе шнеле', 10, 20, 200, 100, 'Arial', 16, 'black');
+        const slideWithText = addTextObject(presentation.slides[0], {
+            content: 'Пепе шнеле', x: 10, y: 20, width: 200, height: 100,
+            fontFamily: 'Arial', fontSize: 16, fontColor: 'black',
+        });
         const textObject = slideWithText.objects[0];
-        const updatedObject = updateTextObjectStyle(slideWithText, textObject.id, 'Times New Roman', 18, 'blue');
+        const updatedObject = updateTextObjectStyle(slideWithText, {
+            objectId: textObject.id, fontFamily: 'Times New Roman', fontSize: 18, fontColor: 'blue',
+        });
         if (slideWithText.objects[0].type !== 'text') {
             throw new Error('Объект не является текстовым объектом');
         }
@@ -82,11 +92,13 @@ describe('updateTextObjectStyle', () => {
     });
 });
 
-describe('removeObject', () => {
+describe('Удаление объекта', () => {
     it('Должен удалять объект со слайда', () => {
         const presentation = createPresentation('Моя презентация');
-        const slideWithText = addTextObject(presentation.slides[0],
-            'Пепе шнеле', 10, 20, 200, 100, 'Arial', 16, 'black');
+        const slideWithText = addTextObject(presentation.slides[0], {
+            content: 'Пепе шнеле', x: 10, y: 20, width: 200, height: 100,
+            fontFamily: 'Arial', fontSize: 16, fontColor: 'black',
+        });
         const textObject = slideWithText.objects[0];
         expect(slideWithText.objects).toHaveLength(1);
         const removedObject = removeObject(slideWithText, textObject.id);

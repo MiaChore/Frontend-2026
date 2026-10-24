@@ -1,0 +1,11 @@
+.text {
+    width: 100%;
+    height: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow: hidden;
+    line-height: 1.2;
+}
+.image {
+    pointer-events: none;
+}

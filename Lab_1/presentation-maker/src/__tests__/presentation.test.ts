@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { createPresentation, loadPresentation, savePresentation, 
     updatePresentationName, addSlide } from '../index.js';
 
-describe('createPresentation', () => {
+describe('Создание презентации', () => {
     it('Должен создавать презентацию со слайдом по умолчанию', () => {
         const presentation = createPresentation('Моя презентация');
         expect(presentation.name).toBe('Моя презентация');
@@ -10,7 +10,7 @@ describe('createPresentation', () => {
     });
 });
 
-describe('updatePresentationName', () => {
+describe('Изменение названия презентации', () => {
     it('Должен обновлять имя презентации', () => {
         const presentation = createPresentation('Моя презентация');
         expect(presentation.name).toBe('Моя презентация');
@@ -19,7 +19,7 @@ describe('updatePresentationName', () => {
     });
 });
 
-describe('savePresentation/loadPresentation', () => {
+describe('Сохранение и загрузка презентации', () => {
     it('Должен сохранять и загружать презентацию правильно', () => {
         const presentation = createPresentation('Моя презентация');
         const savedPresentation = savePresentation(presentation);
@@ -28,7 +28,7 @@ describe('savePresentation/loadPresentation', () => {
     });
 });
 
-describe('addSlide', () => {
+describe('Добавление слайда', () => {
     it('Должен добавлять новый слайд в презентацию', () => {
         const presentation = createPresentation('Моя презентация');
         const firstSlideId = presentation.slides[0].id;

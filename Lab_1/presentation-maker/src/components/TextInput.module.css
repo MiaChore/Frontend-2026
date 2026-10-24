@@ -1,0 +1,13 @@
+.input {
+    min-width: 0;
+    border: 1px solid #cbd4e2;
+    border-radius: 7px;
+    padding: 9px 11px;
+    color: #243047;
+    background: white;
+}
+.input[type='color'] {
+    width: 70px;
+    height: 40px;
+    padding: 4px;
+}

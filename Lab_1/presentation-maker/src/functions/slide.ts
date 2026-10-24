@@ -2,7 +2,6 @@ import { generateId } from '../index.js';
 import type { Presentation } from '../types/presentation.js';
 import type { Slide, Background} from '../types/slide.js';
 
-//Работа со слайдами
 function addSlide(presentation: Presentation, slideName?: string): Presentation {
     const newSlide: Slide = {
         id: generateId(),
@@ -42,7 +41,7 @@ function moveSlide(presentation: Presentation, slideId: string, newIndex: number
     }
     const nessesarySlide = presentation.slides.find((slide) => slide.id === slideId);
     if (!nessesarySlide) {
-        throw new Error("Слайд с таким id не найден");
+        throw new Error("Слайд с таким идентификатором не найден");
     }
     const slides = [...presentation.slides];
     const currentIndex = slides.indexOf(nessesarySlide);
@@ -57,7 +56,7 @@ function moveSlide(presentation: Presentation, slideId: string, newIndex: number
 function setActiveSlide(presentation: Presentation, slideId: string): Presentation {
     const activeSlide = presentation.slides.find((slide) => slide.id === slideId);
     if (!activeSlide) {
-        throw new Error("Слайд с таким id не найден");
+        throw new Error("Слайд с таким идентификатором не найден");
     }
     return {
         ...presentation,
@@ -68,7 +67,7 @@ function setActiveSlide(presentation: Presentation, slideId: string): Presentati
 function duplicateSlide(presentation: Presentation, slideId: string): Presentation {
     const slideToDuplicate = presentation.slides.find((slide) => slide.id === slideId);
     if (!slideToDuplicate) {
-        throw new Error("Слайд с таким id не найден");
+        throw new Error("Слайд с таким идентификатором не найден");
     }
     const newSlide: Slide = {
         ...slideToDuplicate,
@@ -81,7 +80,6 @@ function duplicateSlide(presentation: Presentation, slideId: string): Presentati
     }
 }
 
-//Работа с фоном слайда
 function setSlideBackgroundColor(slide: Slide, color: string): Slide {
     const newBackground: Background = { type: 'color', color: color };
     return {

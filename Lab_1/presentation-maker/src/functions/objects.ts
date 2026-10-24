@@ -2,8 +2,29 @@ import type { TextObject, ImageObject } from '../types/object.js';
 import type { Slide } from '../types/slide.js';
 import { generateId } from '../index.js';
 
-//Работа с объектами на слайде
-function addTextObject(slide: Slide, content: string, x: number, y: number, width: number, height: number, fontFamily: string, fontSize: number, fontColor: string): Slide {
+type AddTextObjectParams = Omit<TextObject, 'id' | 'type'>;
+type AddImageObjectParams = Omit<ImageObject, 'id' | 'type'>;
+
+type MoveObjectParams = {
+    objectId: string;
+    newX: number;
+    newY: number;
+};
+
+type ResizeObjectParams = {
+    objectId: string;
+    newWidth: number;
+    newHeight: number;
+};
+
+type UpdateTextObjectStyleParams = {
+    objectId: string;
+    fontFamily: string;
+    fontSize: number;
+    fontColor: string;
+};
+
+function addTextObject(slide: Slide, { content, x, y, width, height, fontFamily, fontSize, fontColor }: AddTextObjectParams): Slide {
     return {
         ...slide,
         objects: [
@@ -24,7 +45,7 @@ function addTextObject(slide: Slide, content: string, x: number, y: number, widt
     }
 }
 
-function addImageObject(slide: Slide, imageUrl: string, x: number, y: number, width: number, height: number): Slide {
+function addImageObject(slide: Slide, { imageUrl, x, y, width, height }: AddImageObjectParams): Slide {
     return {
         ...slide,
         objects: [
@@ -49,10 +70,10 @@ function removeObject(slide: Slide, objectId: string): Slide {
     }
 }
 
-function moveObject(slide: Slide, objectId: string, newX: number, newY: number): Slide {
+function moveObject(slide: Slide, { objectId, newX, newY }: MoveObjectParams): Slide {
     const necesaryObjectIndex = slide.objects.findIndex((object) => object.id === objectId);
     if (necesaryObjectIndex === -1) {
-        throw new Error("Объект с таким id не найден");
+        throw new Error("Объект с таким идентификатором не найден");
     }
     const objects = [...slide.objects];
     const object = objects[necesaryObjectIndex];
@@ -68,10 +89,10 @@ function moveObject(slide: Slide, objectId: string, newX: number, newY: number):
     }
 }    
 
-function resizeObject(slide: Slide, objectId: string, newWidth: number, newHeight: number): Slide {
+function resizeObject(slide: Slide, { objectId, newWidth, newHeight }: ResizeObjectParams): Slide {
     const necesaryObjectIndex = slide.objects.findIndex((object) => object.id === objectId);
     if (necesaryObjectIndex === -1) {
-        throw new Error("Объект с таким id не найден");
+        throw new Error("Объект с таким идентификатором не найден");
     }
     const objects = [...slide.objects];
     const object = objects[necesaryObjectIndex];
@@ -86,15 +107,15 @@ function resizeObject(slide: Slide, objectId: string, newWidth: number, newHeigh
     }
 }
 
-function updateTextObjectStyle(slide: Slide, objectId: string, fontFamily: string, fontSize: number, fontColor: string): Slide {
+function updateTextObjectStyle(slide: Slide, { objectId, fontFamily, fontSize, fontColor }: UpdateTextObjectStyleParams): Slide {
     const necesaryObjectIndex = slide.objects.findIndex((object) => object.id === objectId);
     if (necesaryObjectIndex === -1) {
-        throw new Error("Объект с таким id не найден");
+        throw new Error("Объект с таким идентификатором не найден");
     }
     const objects = [...slide.objects];
     const object = objects[necesaryObjectIndex];
     if (object.type !== 'text') {
-        throw new Error("Объект с таким id не является текстовым объектом");
+        throw new Error("Объект с таким идентификатором не является текстовым объектом");
     }
     objects[necesaryObjectIndex] = {
         ...object,

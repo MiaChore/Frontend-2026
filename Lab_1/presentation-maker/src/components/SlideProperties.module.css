@@ -1,0 +1,25 @@
+.properties {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    background: white;
+    padding: 22px;
+    border-left: 1px solid #d7deea;
+}
+.properties h2 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+.field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+}
+.textForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}

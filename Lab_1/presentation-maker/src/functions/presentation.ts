@@ -1,7 +1,6 @@
 import type { Presentation } from '../types/presentation.js';
 import { generateId } from '../index.js';
 
-//Работы с презентацией
 function createPresentation(name: string): Presentation {
     const firstSlideId = generateId();
     return {
@@ -10,7 +9,7 @@ function createPresentation(name: string): Presentation {
         slides: [
             {
                 id: firstSlideId,
-                name: "Первай слайд",
+                name: "Первый слайд",
                 background: { type: 'none' },
                 objects: [],
             }

@@ -3,8 +3,8 @@ import { createPresentation, addSlide, removeSlides, moveSlide,
     setSlideBackgroundColor, clearSlideBackground, setActiveSlide, duplicateSlide, setSlideBackgroundImage, setSlideBackgroundGradient, 
     generateId} from '../index.js';
 
-describe('removeSlides', () => {
-    it('Должен удалять слайды с указанными id из презентации', () => {
+describe('Удаление слайдов', () => {
+    it('Должен удалять слайды с указанными идентификаторами из презентации', () => {
         const presentation = createPresentation('Моя презентация');
         const withSecondSlide = addSlide(presentation);
         const withThirdSlide = addSlide(withSecondSlide);
@@ -18,7 +18,7 @@ describe('removeSlides', () => {
     });
 });
 
-describe('moveSlide', () => {
+describe('Перемещение слайда', () => {
     it('Должен перемещать слайд в новый индекс в презентации', () => {
         const presentation = createPresentation('Моя презентация');
         const withSecondSlide = addSlide(presentation);
@@ -36,7 +36,7 @@ describe('moveSlide', () => {
     });
 });
 
-describe('setSlideBackgroundColor', () => {
+describe('Изменение цвета фона', () => {
     it('Должен устанавливать цвет фона слайда', () => {
         const presentation = createPresentation('Моя презентация');
         const slide = presentation.slides[0];
@@ -49,7 +49,7 @@ describe('setSlideBackgroundColor', () => {
     });
 });
 
-describe('setSlideBackgroundImage', () => {
+describe('Установка фонового изображения', () => {
     it('Должен устанавливать изображение фона слайда', () => {
         const presentation = createPresentation('Моя презентация');
         const slide = presentation.slides[0];
@@ -63,7 +63,7 @@ describe('setSlideBackgroundImage', () => {
     });
 });
 
-describe('setSlideBackgroundGradient', () => {
+describe('Установка градиентного фона', () => {
     it('Должен устанавливать градиент фона слайда', () => {
         const presentation = createPresentation('Моя презентация');
         const slide = presentation.slides[0];
@@ -76,7 +76,7 @@ describe('setSlideBackgroundGradient', () => {
     });
 });
 
-describe('clearSlideBackground', () => {
+describe('Очистка фона', () => {
     it('Должен очищать цвет фона слайда', () => {
         const presentation = createPresentation('Моя презентация');
         const slide = presentation.slides[0];
@@ -94,7 +94,7 @@ describe('clearSlideBackground', () => {
     });
 });
 
-describe('SetActiveSlide', () => {
+describe('Выбор активного слайда', () => {
     it('Должен переключать активный слайд в презентации', () => {
         const presentation = createPresentation('Моя презентация');
         const withSecondSlide = addSlide(presentation);
@@ -105,7 +105,7 @@ describe('SetActiveSlide', () => {
     });
 });
 
-describe('DuplicateSlide', () => {
+describe('Дублирование слайда', () => {
     it('Должен дублировать слайд в презентации', () => {
         const presentation = createPresentation('Моя презентация');
         const withSecondSlide = addSlide(presentation);
@@ -117,7 +117,7 @@ describe('DuplicateSlide', () => {
     });
 });
 
-describe('GenerateId', () => {
+describe('Генерация идентификатора', () => {
     it('Должен генерировать уникальный идентификатор', () => {
         const id1 = generateId();
         const id2 = generateId();
