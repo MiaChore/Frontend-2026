@@ -9,49 +9,48 @@ let editorChangeHandler: (() => void) | null = null;
 let isPreviewMode = false;
 
 /**
- * Устанавливает начальное состояние презентации.
- * Вызывается один раз при загрузке приложения.
- */
+	* Устанавливает начальное состояние презентации.
+	* Вызывается один раз при загрузке приложения.
+	*/
 function setInitialState(presentation: Presentation): void {
-  currentPresentation = presentation;
+	currentPresentation = presentation;
 }
 
 /**
- * Возвращает актуальное состояние презентации.
- * Вызывается из index.tsx для рендеринга.
- */
+	* Возвращает актуальное состояние презентации.
+	* Вызывается из index.tsx для рендеринга.
+	*/
 function getState(): Presentation | null {
-  return currentPresentation;
+	return currentPresentation;
 }
 
 function dispatch(modifier: Modifier, params: any = null): void {
-  if (!currentPresentation) {
-    console.error('Текущее состояние презентации не установлено');
-    return;
-  }
+	if (!currentPresentation) {
+		console.error('Текущее состояние презентации не установлено');
+		return;
+	}
 
-  modifierParams = params;
-  currentPresentation = modifier(currentPresentation, params);
+	modifierParams = params;
+	currentPresentation = modifier(currentPresentation, params);
 
-  if (editorChangeHandler) {
-    editorChangeHandler();
-  }
+	if (editorChangeHandler) {
+		editorChangeHandler();
+	}
 }
 
 function addEditorChangeHandler(handler: () => void): void {
-  editorChangeHandler = handler;
+	editorChangeHandler = handler;
 }
 
 function setPreviewMode(mode: boolean): void {
-  isPreviewMode = mode;
-  if (editorChangeHandler) {
-    editorChangeHandler();
-  }
+	isPreviewMode = mode;
+	if (editorChangeHandler) {
+		editorChangeHandler();
+	}
 }
 
 function getPreviewMode(): boolean {
-  return isPreviewMode;
+	return isPreviewMode;
 }
 
-export { setInitialState, getState, dispatch, addEditorChangeHandler,
-  setPreviewMode, getPreviewMode };
+export { setInitialState, getState, dispatch, addEditorChangeHandler, setPreviewMode, getPreviewMode };

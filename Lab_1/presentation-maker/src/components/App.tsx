@@ -7,23 +7,23 @@ import { PreviewOverlay } from './PreviewOverlay.js';
 import styles from './App.module.css';
 
 type AppProps = {
-  presentation: Presentation;
+	presentation: Presentation;
 };
 
 function App({ presentation }: AppProps) {
-  if (getPreviewMode()) {
-    return <PreviewOverlay presentation={presentation} onClose={() => setPreviewMode(false)} />;
-  }
+	if (getPreviewMode()) {
+		return <PreviewOverlay presentation={presentation} onClose={() => setPreviewMode(false)} />;
+	}
 
-  return (
-    <div className={styles.app}>
-      <Toolbar presentation={presentation} />
-      <div className={styles.main}>
-        <SlideList presentation={presentation} />
-        <Workspace presentation={presentation} />
-      </div>
-    </div>
-  );
+	return (
+		<div className={styles.app}>
+			<Toolbar presentation={presentation} />
+			<div className={styles.main}>
+				<SlideList presentation={presentation} />
+				<Workspace presentation={presentation} />
+			</div>
+		</div>
+	);
 }
 
 export { App };

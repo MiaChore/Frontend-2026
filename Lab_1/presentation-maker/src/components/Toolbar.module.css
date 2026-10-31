@@ -1,20 +1,20 @@
 .toolbar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    padding: 18px 22px;
-    background: white;
-    border-bottom: 1px solid #d7deea;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+	padding: 18px 22px;
+	background: white;
+	border-bottom: 1px solid #d7deea;
 }
 .brand {
-    font-weight: 700;
-    margin-right: 10px;
+	font-weight: 700;
+	margin-right: 10px;
 }
 .control {
-    display: contents;
-    border: 0;
-    padding: 0;
-    margin: 0;
-    min-width: 0;
+	display: contents;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	min-width: 0;
 }

@@ -11,17 +11,17 @@ setInitialState(initialData);
 const rootElement = document.getElementById('root');
 
 if (!rootElement) {
-  throw new Error('Не найден корневой элемент приложения');
+	throw new Error('Не найден корневой элемент приложения');
 }
 
 const root = createRoot(rootElement);
 
 function renderApp(): void {
-  const presentation = getState();
+	const presentation = getState();
 
-  if (presentation) {
-    root.render(<App presentation={presentation} />);
-  }
+	if (presentation) {
+		root.render(<App presentation={presentation} />);
+	}
 }
 
 renderApp();
