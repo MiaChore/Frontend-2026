@@ -1,3 +1,6 @@
+.container {
+	position: relative;
+}
 .preview {
 	display: block;
 	width: 100%;
@@ -11,4 +14,15 @@
 	background-size: cover;
 	background-position: center;
 	background-color: white;
+}
+.interactive {
+	user-select: none;
+}
+.resizeHandle {
+	position: absolute;
+	width: 10px;
+	height: 10px;
+	background: #426ce0;
+	cursor: nwse-resize;
+	transform: translate(-100%, -100%);
 }

@@ -4,12 +4,20 @@ import { addSlide } from '../functions/slide.js';
 import { updatePresentationName, savePresentation } from '../functions/presentation.js';
 import { Button } from './Button.js';
 import { TextInput } from './TextInput.js';
-import { addImageToActiveSlide } from './slideActions.js';
+import { ImageUploadButton } from './ImageUploadButton.js';
+import { usePdfExport } from '../hooks/usePdfExport.js';
 import styles from './Toolbar.module.css';
 
-type ToolbarProps = { presentation: Presentation };
+type ToolbarProps = {
+	presentation: Presentation;
+	canUndo: boolean;
+	canRedo: boolean;
+	onUndo: () => void;
+	onRedo: () => void;
+};
 
-function Toolbar({ presentation }: ToolbarProps) {
+function Toolbar({ presentation, canUndo, canRedo, onUndo, onRedo }: ToolbarProps) {
+	const { exportToPdf, isExporting, error } = usePdfExport();
 	function save(): void {
 		const blob = new Blob([savePresentation(presentation)], { type: 'application/json' });
 		const url = URL.createObjectURL(blob);
@@ -32,14 +40,25 @@ function Toolbar({ presentation }: ToolbarProps) {
 			<span className={styles.brand}>Редактор презентаций</span>
 			<TextInput placeholder="Название презентации" value={presentation.name}
 				onChange={(name) => dispatch(updatePresentationName, name)} />
+			<fieldset className={styles.control} disabled={!canUndo}>
+				<Button text="Отменить" onClick={onUndo} />
+			</fieldset>
+			<fieldset className={styles.control} disabled={!canRedo}>
+				<Button text="Повторить" onClick={onRedo} />
+			</fieldset>
 			<Button text="+ Слайд" onClick={add} />
 			<fieldset className={styles.control} disabled={presentation.activeSlideId === null}>
-				<Button text="+ Изображение" onClick={addImageToActiveSlide} />
+				<ImageUploadButton slideId={presentation.activeSlideId} />
 			</fieldset>
 			<Button text="Сохранить" onClick={save} />
+			<fieldset className={styles.control} disabled={presentation.slides.length === 0 || isExporting}>
+				<Button text={isExporting ? 'Экспортируется PDF…' : 'Экспорт PDF'}
+					onClick={() => { void exportToPdf(presentation); }} />
+			</fieldset>
 			<fieldset className={styles.control} disabled={presentation.slides.length === 0}>
 				<Button text="Предпросмотр" onClick={() => setPreviewMode(true)} />
 			</fieldset>
+			{error && <p className={styles.error} role="alert">{error}</p>}
 		</header>
 	);
 }
