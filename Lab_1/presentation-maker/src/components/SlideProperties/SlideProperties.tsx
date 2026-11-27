@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
-import type { Slide } from '../types/slide.js';
-import type { SlideObject } from '../types/object.js';
-import { clearSlideBackground, setSlideBackgroundColor } from '../functions/slide.js';
-import { addTextObject } from '../functions/objects.js';
-import { updateActiveSlide } from './slideActions.js';
-import { TextInput } from './TextInput.js';
-import { Button } from './Button.js';
-import { TextStylePanel } from './TextStylePanel.js';
-import { ImageUploadButton } from './ImageUploadButton.js';
+import type { Slide } from '../../types/slide.js';
+import type { SlideObject } from '../../types/object.js';
+import { clearSlideBackground, setSlideBackgroundColor } from '../../functions/slide.js';
+import { addTextObject } from '../../functions/objects.js';
+import { updateActiveSlide } from '../slideActions.js';
+import { TextInput } from '../TextInput/TextInput.js';
+import { Button } from '../Button/Button.js';
+import { TextStylePanel } from '../TextStylePanel/TextStylePanel.js';
+import { ImageUploadButton } from '../ImageUploadButton/ImageUploadButton.js';
 import styles from './SlideProperties.module.css';
 
 type SlidePropertiesProps = {

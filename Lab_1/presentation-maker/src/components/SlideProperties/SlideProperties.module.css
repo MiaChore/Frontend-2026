@@ -5,7 +5,11 @@
 	gap: 14px;
 	background: white;
 	padding: 22px;
-	border-left: 1px solid #d7deea;
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	margin: 18px 14px;
+	align-self: start;
+	box-shadow: 0 4px 16px #40261b09;
 }
 .properties h2 {
 	margin: 0 0 8px;
@@ -24,6 +28,8 @@
 	gap: 10px;
 }
 .backgroundPanel {
+	padding-block: 14px;
+	border-block: 1px solid var(--line);
 	display: flex;
 	flex-direction: column;
 	gap: 14px;

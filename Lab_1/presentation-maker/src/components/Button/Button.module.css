@@ -1,14 +1,14 @@
 .button {
-	border: 1px solid #cbd4e2;
-	border-radius: 7px;
+	border: 1px solid var(--line);
+	border-radius: 10px;
 	background: white;
 	padding: 9px 13px;
 	cursor: pointer;
-	color: #243047;
+	color: var(--ink);
 }
 .button:hover:not(:disabled) {
-	background: #eaf0ff;
-	border-color: #7299eb;
+	background: #fcf0e9;
+	border-color: #cd9a87;
 }
 .button:disabled {
 	opacity: .45;

@@ -1,17 +1,23 @@
+:global(:root) {
+	--accent: #aa452a;
+	--line: #dfdad6;
+	--ink: #302d2c;
+	--surface: #f5f3f1;
+}
 :global(*) {
 	box-sizing: border-box;
 }
 :global(body) {
 	margin: 0;
-	font-family: Arial, sans-serif;
-	color: #243047;
-	background: #eef1f6;
+	font-family: "Segoe UI", Arial, sans-serif;
+	color: var(--ink);
+	background: var(--surface);
 }
 :global(button), :global(input) {
 	font: inherit;
 }
 :global(button:focus-visible), :global(input:focus-visible), :global(a:focus-visible) {
-	outline: 3px solid #5484ef;
+	outline: 3px solid var(--accent);
 	outline-offset: 3px;
 }
 .app {
@@ -19,10 +25,10 @@
 }
 .main {
 	display: grid;
-	grid-template-columns: 220px minmax(0, 1fr);
+	grid-template-columns: clamp(168px, 15vw, 224px) minmax(0, 1fr);
 }
 @media (max-width: 700px) {
 	.main {
-		grid-template-columns: 150px minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr);
 	}
 }

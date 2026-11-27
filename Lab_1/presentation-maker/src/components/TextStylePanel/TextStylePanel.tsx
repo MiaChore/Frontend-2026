@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import type { TextObject } from '../types/object.js';
-import { updateTextObjectStyle } from '../functions/objects.js';
-import { updateActiveSlide } from './slideActions.js';
-import { TextInput } from './TextInput.js';
-import { Button } from './Button.js';
+import type { TextObject } from '../../types/object.js';
+import { updateTextObjectStyle } from '../../functions/objects.js';
+import { updateActiveSlide } from '../slideActions.js';
+import { TextInput } from '../TextInput/TextInput.js';
+import { Button } from '../Button/Button.js';
 import styles from './TextStylePanel.module.css';
 
 type TextStylePanelProps = { object: TextObject };

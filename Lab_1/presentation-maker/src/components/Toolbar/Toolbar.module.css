@@ -1,0 +1,63 @@
+.toolbar {
+	background: white;
+	border-bottom: 1px solid var(--line);
+}
+.titleBar, .ribbon {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 12px clamp(12px, 2vw, 32px);
+}
+.titleBar {
+	gap: 20px;
+	background: #843522;
+	color: white;
+}
+.brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	font-weight: 700;
+}
+.brand::before {
+	content: '';
+	width: 24px;
+	height: 17px;
+	border: 2px solid currentColor;
+	border-radius: 4px;
+	box-shadow: 3px 3px 0 #e79d82;
+}
+.titleBar input {
+	width: min(100%, 300px);
+	background: #fff4;
+	color: white;
+	border-color: #fff5;
+}
+.titleBar input::placeholder {
+	color: #fff;
+}
+.ribbon {
+	gap: 7px;
+}
+.ribbon .present {
+	margin-left: auto;
+	background: var(--accent);
+	border-color: var(--accent);
+	color: white;
+}
+.ribbon .present:hover:not(:disabled) {
+	background: #87331f;
+}
+.control {
+	display: contents;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	min-width: 0;
+}
+.error {
+	margin: 0;
+	padding: 8px 22px;
+	color: #a01818;
+}

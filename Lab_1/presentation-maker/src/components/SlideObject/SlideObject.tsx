@@ -1,5 +1,5 @@
 import type { MouseEventHandler, ReactNode } from 'react';
-import type { SlideObject as SlideObjectType } from '../types/object.js';
+import type { SlideObject as SlideObjectType } from '../../types/object.js';
 import styles from './SlideObject.module.css';
 
 type SlideObjectProps = {

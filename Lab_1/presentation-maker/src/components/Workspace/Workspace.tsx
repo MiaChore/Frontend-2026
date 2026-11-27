@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent } from 'react';
-import type { Presentation } from '../types/presentation.js';
-import { dispatch } from '../editor.js';
-import { moveObject, removeObject, resizeObject } from '../functions/objects.js';
-import { SlidePreview } from './SlidePreview.js';
-import { SlideProperties } from './SlideProperties.js';
+import type { Presentation } from '../../types/presentation.js';
+import { dispatch } from '../../editor.js';
+import { moveObject, removeObject, resizeObject } from '../../functions/objects.js';
+import { SlidePreview } from '../SlidePreview/SlidePreview.js';
+import { SlideProperties } from '../SlideProperties/SlideProperties.js';
 import styles from './Workspace.module.css';
 
 type WorkspaceProps = { presentation: Presentation };

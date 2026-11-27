@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import type { CSSProperties, MouseEvent as ReactMouseEvent } from 'react';
-import type { Slide } from '../types/slide.js';
-import { SlideObject } from './SlideObject.js';
+import type { Slide } from '../../types/slide.js';
+import { SlideObject } from '../SlideObject/SlideObject.js';
 import styles from './SlidePreview.module.css';
 
 type SlidePreviewProps = {

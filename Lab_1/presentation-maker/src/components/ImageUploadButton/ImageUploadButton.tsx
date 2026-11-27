@@ -1,9 +1,9 @@
 import { useCallback, useRef } from 'react';
 import type { ChangeEvent } from 'react';
-import { dispatch } from '../editor.js';
-import { addImageObject } from '../functions/objects.js';
-import { setSlideBackgroundImage } from '../functions/slide.js';
-import { Button } from './Button.js';
+import { dispatch } from '../../editor.js';
+import { addImageObject } from '../../functions/objects.js';
+import { setSlideBackgroundImage } from '../../functions/slide.js';
+import { Button } from '../Button/Button.js';
 import styles from './ImageUploadButton.module.css';
 
 type ImageUploadButtonProps = {

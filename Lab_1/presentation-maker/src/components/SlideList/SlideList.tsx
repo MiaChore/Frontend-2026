@@ -1,8 +1,8 @@
-import type { Presentation } from '../types/presentation.js';
-import { dispatch } from '../editor.js';
-import { setActiveSlide, removeSlides } from '../functions/slide.js';
-import { SlidePreview } from './SlidePreview.js';
-import { Button } from './Button.js';
+import type { Presentation } from '../../types/presentation.js';
+import { dispatch } from '../../editor.js';
+import { setActiveSlide, removeSlides } from '../../functions/slide.js';
+import { SlidePreview } from '../SlidePreview/SlidePreview.js';
+import { Button } from '../Button/Button.js';
 import styles from './SlideList.module.css';
 
 type SlideListProps = { presentation: Presentation };

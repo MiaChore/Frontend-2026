@@ -1,7 +1,7 @@
 // src/index.tsx
 import { createTestPresentation } from './data.js';
 import { createRoot } from 'react-dom/client';
-import { App } from './components/App.js';
+import { App } from './components/App/App.js';
 import { setInitialState, getState, addEditorChangeHandler } from './editor.js';
 
 // Устанавливаем начальное состояние

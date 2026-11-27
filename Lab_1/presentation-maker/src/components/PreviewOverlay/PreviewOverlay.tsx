@@ -1,7 +1,7 @@
 import { createPortal } from 'react-dom';
-import type { Presentation } from '../types/presentation.js';
-import { Button } from './Button.js';
-import { SlidePreview } from './SlidePreview.js';
+import type { Presentation } from '../../types/presentation.js';
+import { Button } from '../Button/Button.js';
+import { SlidePreview } from '../SlidePreview/SlidePreview.js';
 import styles from './PreviewOverlay.module.css';
 
 type PreviewOverlayProps = { presentation: Presentation; onClose: () => void };
