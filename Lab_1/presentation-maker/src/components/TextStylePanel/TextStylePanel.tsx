@@ -10,15 +10,15 @@ type TextStylePanelProps = { object: TextObject };
 type TextStyle = Pick<TextObject, 'fontFamily' | 'fontSize' | 'fontColor'>;
 
 function TextStylePanel({ object }: TextStylePanelProps) {
-	const [fontFamily, setFontFamily] = useState(object.fontFamily);
-	const [fontSize, setFontSize] = useState(String(object.fontSize));
-	const [fontColor, setFontColor] = useState(object.fontColor);
+	//const [fontFamily, setFontFamily] = useState(object.fontFamily);
+	const [fontSizeDraft, setFontSizeDraft] = useState(String(object.fontSize));
+	//const [fontColor, setFontColor] = useState(object.fontColor);
 
 	useEffect(() => {
-		setFontFamily(object.fontFamily);
-		setFontSize(String(object.fontSize));
-		setFontColor(object.fontColor);
-	}, [object.id, object.fontFamily, object.fontSize, object.fontColor]);
+		//setFontFamily(object.fontFamily);
+		setFontSizeDraft(String(object.fontSize));
+		//setFontColor(object.fontColor);
+	}, [object.id, object.fontSize]);
 
 	function changeStyle(changes: Partial<TextStyle>): void {
 		updateActiveSlide((slide) => {
@@ -35,7 +35,7 @@ function TextStylePanel({ object }: TextStylePanelProps) {
 	}
 
 	function changeFontSize(value: string): void {
-		setFontSize(value);
+		setFontSizeDraft(value);
 		const size = Number(value);
 		if (value.trim() && Number.isFinite(size) && size >= 8 && size <= 200) {
 			changeStyle({ fontSize: size });
@@ -43,16 +43,16 @@ function TextStylePanel({ object }: TextStylePanelProps) {
 	}
 
 	function commitFontSize(): void {
-		const size = fontSize.trim() ? Number(fontSize) : object.fontSize;
+		const size = fontSizeDraft.trim() ? Number(fontSizeDraft) : object.fontSize;
 		const limited = Math.min(200, Math.max(8, Number.isFinite(size) ? size : object.fontSize));
-		setFontSize(String(limited));
+		setFontSizeDraft(String(limited));
 		if (limited !== object.fontSize) changeStyle({ fontSize: limited });
 	}
 
 	function stepFontSize(step: number): void {
-		const size = fontSize.trim() ? Number(fontSize) : object.fontSize;
+		const size = fontSizeDraft.trim() ? Number(fontSizeDraft) : object.fontSize;
 		const limited = Math.min(200, Math.max(8, (Number.isFinite(size) ? size : object.fontSize) + step));
-		setFontSize(String(limited));
+		setFontSizeDraft(String(limited));
 		if (limited !== object.fontSize) changeStyle({ fontSize: limited });
 	}
 
@@ -63,8 +63,8 @@ function TextStylePanel({ object }: TextStylePanelProps) {
 			<h3>Свойства текста</h3>
 			<label className={styles.field}>
 				Шрифт
-				<select className={styles.fontSelect} aria-label="Шрифт" value={fontFamily} onChange={(event) => {
-					setFontFamily(event.target.value);
+				<select className={styles.fontSelect} aria-label="Шрифт" value={object.fontFamily} onChange={(event) => {
+					//setFontFamily(event.target.value);
 					changeStyle({ fontFamily: event.target.value });
 				}}>
 					{fonts.map((font) => <option key={font} value={font}>{font}</option>)}
@@ -76,14 +76,14 @@ function TextStylePanel({ object }: TextStylePanelProps) {
 					onBlur={(event) => { if (event.target instanceof HTMLInputElement) commitFontSize(); }}>
 					<Button text="−" onClick={() => stepFontSize(-1)} />
 					<TextInput className={styles.sizeInput} type="number" placeholder="Размер шрифта"
-						value={fontSize} onChange={changeFontSize} />
+						value={fontSizeDraft} onChange={changeFontSize} />
 					<Button text="+" onClick={() => stepFontSize(1)} />
 				</div>
 			</div>
 			<label className={styles.field}>
 				Цвет текста
-				<TextInput type="color" value={fontColor} onChange={(color) => {
-					setFontColor(color);
+				<TextInput type="color" value={object.fontColor} onChange={(color) => {
+					//setFontColor(color);
 					changeStyle({ fontColor: color });
 				}} />
 			</label>
