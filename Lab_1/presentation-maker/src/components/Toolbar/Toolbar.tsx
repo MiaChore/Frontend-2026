@@ -1,10 +1,11 @@
+// Пример: использование useDispatch в компоненте
+// src/components/Toolbar.tsx
 import type { Presentation } from '../../types/presentation.js';
-import { dispatch, setPreviewMode } from '../../editor.js';
-import { addSlide } from '../../functions/slide.js';
-import { updatePresentationName, savePresentation } from '../../functions/presentation.js';
+import { useAppDispatch } from '../../store/hooks.js';
+import { updatePresentationName, setPreviewMode } from '../../store/slices/presentationSlice.js';
+import { savePresentation } from '../../functions/presentation.js';
 import { Button } from '../Button/Button.js';
 import { TextInput } from '../TextInput/TextInput.js';
-import { ImageUploadButton } from '../ImageUploadButton/ImageUploadButton.js';
 import { usePdfExport } from '../../hooks/usePdfExport.js';
 import styles from './Toolbar.module.css';
 
@@ -17,6 +18,7 @@ type ToolbarProps = {
 };
 
 function Toolbar({ presentation, canUndo, canRedo, onUndo, onRedo }: ToolbarProps) {
+	const dispatch = useAppDispatch();
 	const { exportToPdf, isExporting, error } = usePdfExport();
 	function save(): void {
 		const blob = new Blob([savePresentation(presentation)], { type: 'application/json' });
@@ -28,19 +30,12 @@ function Toolbar({ presentation, canUndo, canRedo, onUndo, onRedo }: ToolbarProp
 		URL.revokeObjectURL(url);
 	}
 
-	function add(): void {
-		dispatch((model) => {
-			const updated = addSlide(model);
-			return { ...updated, activeSlideId: updated.slides[updated.slides.length - 1].id };
-		});
-	}
-
 	return (
 		<header className={styles.toolbar}>
 			<div className={styles.titleBar}>
 				<span className={styles.brand}>Редактор презентаций</span>
 				<TextInput placeholder="Название презентации" value={presentation.name}
-				onChange={(name) => dispatch(updatePresentationName, name)} />
+				onChange={(name) => dispatch(updatePresentationName(name))} />
 			</div>
 			<div className={styles.ribbon}>
 				<fieldset className={styles.control} disabled={!canUndo}>
@@ -49,17 +44,18 @@ function Toolbar({ presentation, canUndo, canRedo, onUndo, onRedo }: ToolbarProp
 				<fieldset className={styles.control} disabled={!canRedo}>
 					<Button text="Повторить" onClick={onRedo} />
 				</fieldset>
-				<Button text="+ Слайд" onClick={add} />
-				<fieldset className={styles.control} disabled={presentation.activeSlideId === null}>
-					<ImageUploadButton slideId={presentation.activeSlideId} />
-				</fieldset>
 				<Button text="Сохранить" onClick={save} />
 				<fieldset className={styles.control} disabled={presentation.slides.length === 0 || isExporting}>
-					<Button text={isExporting ? 'Экспортируется PDF…' : 'Экспорт PDF'}
+					<Button text={isExporting ? 'Экспортируется PDF…' : 'Экспорт PDF'} iconOnly icon={
+						<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+							<path d="M5 2h10l4 4v16H5z M14 2v5h5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+							<text x="12" y="17" textAnchor="middle" fill="currentColor" fontSize="7" fontWeight="bold">PDF</text>
+						</svg>
+					}
 						onClick={() => { void exportToPdf(presentation); }} />
 				</fieldset>
 				<fieldset className={styles.control} disabled={presentation.slides.length === 0}>
-					<Button className={styles.present} text="Предпросмотр" onClick={() => setPreviewMode(true)} />
+					<Button className={styles.present} text="Предпросмотр" onClick={() => dispatch(setPreviewMode(true))} />
 				</fieldset>
 			</div>
 			{error && <p className={styles.error} role="alert">{error}</p>}

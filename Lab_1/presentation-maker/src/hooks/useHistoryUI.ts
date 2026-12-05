@@ -1,5 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
-import { addEditorChangeHandler, getCanUndo, getCanRedo, getPreviewMode, undo, redo } from '../editor.js';
+import { useCallback, useEffect } from 'react';
+import { useSelector } from 'react-redux';
+import { useAppDispatch } from '../store/hooks.js';
+import { undo, redo } from '../store/slices/historySlice.js';
+import { getCanUndo, getCanRedo, getIsPreviewMode } from '../store/slices/selectors.js';
 
 type HistoryUI = {
 	canUndo: boolean;
@@ -9,20 +12,18 @@ type HistoryUI = {
 };
 
 function useHistoryUI(): HistoryUI {
-	const [canUndo, setCanUndo] = useState(getCanUndo);
-	const [canRedo, setCanRedo] = useState(getCanRedo);
-	const onUndo = useCallback(() => undo(), []);
-	const onRedo = useCallback(() => redo(), []);
+	const dispatch = useAppDispatch();
+	const canUndo = useSelector(getCanUndo);
+	const canRedo = useSelector(getCanRedo);
+	const isPreviewMode = useSelector(getIsPreviewMode);
+	const onUndo = useCallback(() => { dispatch(undo()); }, [dispatch]);
+	const onRedo = useCallback(() => { dispatch(redo()); }, [dispatch]);
 
 	useEffect(() => {
-		function sync(): void {
-			setCanUndo(getCanUndo());
-			setCanRedo(getCanRedo());
-		}
 
 		function handleKeyDown(event: KeyboardEvent): void {
 			if (event.defaultPrevented || event.isComposing || !event.ctrlKey
-				|| event.altKey || event.shiftKey || getPreviewMode()) return;
+				|| event.altKey || event.shiftKey || isPreviewMode) return;
 
 			if (event.code === 'KeyZ') {
 				event.preventDefault();
@@ -33,15 +34,13 @@ function useHistoryUI(): HistoryUI {
 			}
 		}
 
-		const unsubscribe = addEditorChangeHandler(sync);
-		sync();
 		document.addEventListener('keydown', handleKeyDown);
 
 		return () => {
-			unsubscribe();
+
 			document.removeEventListener('keydown', handleKeyDown);
 		};
-	}, [onUndo, onRedo]);
+	}, [isPreviewMode, onUndo, onRedo]);
 
 	return { canUndo, canRedo, onUndo, onRedo };
 }

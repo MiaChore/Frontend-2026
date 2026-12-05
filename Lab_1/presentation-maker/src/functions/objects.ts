@@ -129,4 +129,13 @@ function updateTextObjectStyle(slide: Slide, { objectId, fontFamily, fontSize, f
 	}
 }
 
-export { addTextObject, addImageObject, removeObject, moveObject, resizeObject, updateTextObjectStyle };
+function updateTextContent(slide: Slide, objectId: string, content: string): Slide {
+	return {
+		...slide,
+		objects: slide.objects.map((object) => object.id === objectId && object.type === 'text'
+			? { ...object, content }
+			: object),
+	};
+}
+
+export { addTextObject, addImageObject, removeObject, moveObject, resizeObject, updateTextObjectStyle, updateTextContent };

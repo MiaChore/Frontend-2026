@@ -1,14 +1,33 @@
 .button {
-	border: 1px solid var(--line);
-	border-radius: 10px;
-	background: white;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	border: 1px solid #d6ad44;
+	border-radius: 11px;
+	background: #ffda70;
+	box-shadow: 0 2px 4px #8552241a;
+	transition: background-color 200ms ease, box-shadow 180ms ease, transform 180ms ease;
 	padding: 9px 13px;
 	cursor: pointer;
 	color: var(--ink);
 }
 .button:hover:not(:disabled) {
-	background: #fcf0e9;
-	border-color: #cd9a87;
+	background-color: #ffe599;
+	box-shadow: 0 3px 8px #85522427;
+}
+.button:active:not(:disabled) {
+	background-color: #ffd044;
+	transform: translateY(1px);
+	box-shadow: 0 1px 2px #85522418;
+}
+.button svg {
+	flex-shrink: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+	.button {
+		transition: none;
+	}
 }
 .button:disabled {
 	opacity: .45;

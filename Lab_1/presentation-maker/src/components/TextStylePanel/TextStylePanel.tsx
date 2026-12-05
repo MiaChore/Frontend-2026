@@ -1,37 +1,29 @@
+import { useAppDispatch } from '../../store/hooks.js';
+import { updateTextObjectStyle } from '../../store/slices/presentationSlice.js';
 import { useEffect, useState } from 'react';
 import type { TextObject } from '../../types/object.js';
-import { updateTextObjectStyle } from '../../functions/objects.js';
-import { updateActiveSlide } from '../slideActions.js';
 import { TextInput } from '../TextInput/TextInput.js';
 import { Button } from '../Button/Button.js';
 import styles from './TextStylePanel.module.css';
 
-type TextStylePanelProps = { object: TextObject };
+type TextStylePanelProps = { object: TextObject; slideId: string };
 type TextStyle = Pick<TextObject, 'fontFamily' | 'fontSize' | 'fontColor'>;
 
-function TextStylePanel({ object }: TextStylePanelProps) {
-	//const [fontFamily, setFontFamily] = useState(object.fontFamily);
+function TextStylePanel({ object, slideId }: TextStylePanelProps) {
+	const dispatch = useAppDispatch();
 	const [fontSizeDraft, setFontSizeDraft] = useState(String(object.fontSize));
-	//const [fontColor, setFontColor] = useState(object.fontColor);
 
 	useEffect(() => {
-		//setFontFamily(object.fontFamily);
 		setFontSizeDraft(String(object.fontSize));
-		//setFontColor(object.fontColor);
 	}, [object.id, object.fontSize]);
 
 	function changeStyle(changes: Partial<TextStyle>): void {
-		updateActiveSlide((slide) => {
-			const current = slide.objects.find((item) => item.id === object.id);
-			if (!current || current.type !== 'text') return slide;
-
-			return updateTextObjectStyle(slide, {
-				objectId: current.id,
-				fontFamily: changes.fontFamily ?? current.fontFamily,
-				fontSize: changes.fontSize ?? current.fontSize,
-				fontColor: changes.fontColor ?? current.fontColor,
-			});
-		});
+		dispatch(updateTextObjectStyle({
+			slideId, objectId: object.id,
+			fontFamily: changes.fontFamily ?? object.fontFamily,
+			fontSize: changes.fontSize ?? object.fontSize,
+			fontColor: changes.fontColor ?? object.fontColor,
+		}));
 	}
 
 	function changeFontSize(value: string): void {
@@ -64,7 +56,6 @@ function TextStylePanel({ object }: TextStylePanelProps) {
 			<label className={styles.field}>
 				Шрифт
 				<select className={styles.fontSelect} aria-label="Шрифт" value={object.fontFamily} onChange={(event) => {
-					//setFontFamily(event.target.value);
 					changeStyle({ fontFamily: event.target.value });
 				}}>
 					{fonts.map((font) => <option key={font} value={font}>{font}</option>)}
@@ -74,16 +65,15 @@ function TextStylePanel({ object }: TextStylePanelProps) {
 				<span>Размер шрифта (8–200)</span>
 				<div className={styles.sizeControls} role="group" aria-label="Размер шрифта"
 					onBlur={(event) => { if (event.target instanceof HTMLInputElement) commitFontSize(); }}>
-					<Button text="−" onClick={() => stepFontSize(-1)} />
 					<TextInput className={styles.sizeInput} type="number" placeholder="Размер шрифта"
 						value={fontSizeDraft} onChange={changeFontSize} />
+					<Button text="−" onClick={() => stepFontSize(-1)} />
 					<Button text="+" onClick={() => stepFontSize(1)} />
 				</div>
 			</div>
 			<label className={styles.field}>
 				Цвет текста
 				<TextInput type="color" value={object.fontColor} onChange={(color) => {
-					//setFontColor(color);
 					changeStyle({ fontColor: color });
 				}} />
 			</label>

@@ -30,4 +30,9 @@
 }
 .sizeInput {
 	width: 80px;
+	appearance: textfield;
+}
+.sizeInput::-webkit-inner-spin-button, .sizeInput::-webkit-outer-spin-button {
+	appearance: none;
+	margin: 0;
 }

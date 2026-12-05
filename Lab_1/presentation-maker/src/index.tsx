@@ -1,28 +1,21 @@
+// Пример: подключение Provider и начальная инициализация
 // src/index.tsx
-import { createTestPresentation } from './data.js';
 import { createRoot } from 'react-dom/client';
+import { Provider } from 'react-redux';
+import { store } from './store/index.js';
+import { createTestPresentation } from './data.js';
+import { setPresentation } from './store/slices/presentationSlice.js';
 import { App } from './components/App/App.js';
-import { setInitialState, getState, addEditorChangeHandler } from './editor.js';
 
-// Устанавливаем начальное состояние
 const initialData = createTestPresentation();
-setInitialState(initialData);
+store.dispatch(setPresentation(initialData));
 
 const rootElement = document.getElementById('root');
-
-if (!rootElement) {
-	throw new Error('Не найден корневой элемент приложения');
-}
+if (!rootElement) throw new Error('Не найден корневой элемент приложения');
 
 const root = createRoot(rootElement);
-
-function renderApp(): void {
-	const presentation = getState();
-
-	if (presentation) {
-		root.render(<App presentation={presentation} />);
-	}
-}
-
-renderApp();
-addEditorChangeHandler(renderApp);
+root.render(
+	<Provider store={store}>
+		<App />
+	</Provider>
+);

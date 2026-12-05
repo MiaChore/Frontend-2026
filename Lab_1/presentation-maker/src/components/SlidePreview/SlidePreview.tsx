@@ -7,13 +7,14 @@ import styles from './SlidePreview.module.css';
 type SlidePreviewProps = {
 	slide: Slide;
 	selectedObjectIds?: string[];
+	onTextChange?: (objectId: string, content: string) => void;
 	onObjectClick?: (objectId: string, shiftKey: boolean) => void;
 	onObjectMouseDown?: (objectId: string, event: ReactMouseEvent<SVGGElement>) => void;
 	onObjectResizeStart?: (objectId: string, event: ReactMouseEvent<HTMLDivElement>, svg: SVGSVGElement) => void;
 	onBackgroundClick?: () => void;
 };
 
-function SlidePreview({ slide, selectedObjectIds = [], onObjectClick, onObjectMouseDown, onObjectResizeStart, onBackgroundClick }: SlidePreviewProps) {
+function SlidePreview({ slide, selectedObjectIds = [], onObjectClick, onObjectMouseDown, onObjectResizeStart, onBackgroundClick, onTextChange }: SlidePreviewProps) {
 	const svgRef = useRef<SVGSVGElement | null>(null);
 	const background: CSSProperties = {};
 
@@ -54,6 +55,7 @@ function SlidePreview({ slide, selectedObjectIds = [], onObjectClick, onObjectMo
 			</foreignObject>
 			{slide.objects.map((object) => (
 				<SlideObject key={object.id} object={object} selected={selectedObjectIds.includes(object.id)}
+					onTextChange={onTextChange}
 					onMouseDown={onObjectMouseDown ? (event) => {
 						event.stopPropagation();
 						onObjectMouseDown(object.id, event);

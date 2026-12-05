@@ -1,8 +1,9 @@
 :global(:root) {
-	--accent: #aa452a;
-	--line: #dfdad6;
-	--ink: #302d2c;
-	--surface: #f5f3f1;
+	--accent: #a44c12;
+	--line: #e4d7b9;
+	--ink: #262934;
+	--surface: #f5f1e7;
+	--warm-gradient: linear-gradient(108deg, #ffe16b 4%, #ffc442 46%, #ef8934 84%, #df692b);
 }
 :global(*) {
 	box-sizing: border-box;

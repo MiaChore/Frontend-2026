@@ -9,6 +9,20 @@
 .image {
 	pointer-events: none;
 }
+.editor {
+	display: block;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	line-height: inherit;
+	resize: none;
+	user-select: text;
+	outline: 0;
+}
 .selection {
 	fill: none;
 	stroke: var(--accent);

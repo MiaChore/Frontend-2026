@@ -1,8 +1,12 @@
 .list {
 	min-width: 0;
 	padding: 18px 14px;
-	background: #fcfbfa;
+	background: #fffbef;
 	border-right: 1px solid var(--line);
+}
+.list > button {
+	display: flex;
+	margin-inline: auto;
 }
 .list h2 {
 	font-size: 14px;
@@ -16,12 +20,12 @@
 	border-radius: 12px;
 	padding: 5px;
 	background: transparent;
-	margin-bottom: 14px;
+	color: inherit;
+	min-width: 0;
 	cursor: pointer;
 }
 .slideLabel {
 	display: block;
-	width: 100%;
 	text-align: left;
 	font-size: 12px;
 	padding: 7px 0 0;
@@ -29,9 +33,14 @@
 	background: transparent;
 	overflow-wrap: anywhere;
 }
+.active .slideLabel {
+	margin-right: 54px;
+	min-height: 24px;
+	align-content: center;
+}
 .active {
 	border-color: var(--accent);
-	background: #f9eae2;
+	background: #ffecab;
 }
 .hint {
 	font-size: 12px;
@@ -39,6 +48,56 @@
 	line-height: 1.5;
 }
 
+.row {
+	position: relative;
+	margin-bottom: 12px;
+}
+.arrows {
+	position: absolute;
+	right: 7px;
+	bottom: 7px;
+	display: flex;
+	gap: 2px;
+}
+.arrows button {
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	font-size: 15px;
+}
+.arrows button:disabled {
+	opacity: .38;
+	cursor: default;
+}
+.dialog {
+	width: min(390px, calc(100% - 32px));
+	padding: 26px;
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	color: var(--ink);
+	background: white;
+	box-shadow: 0 20px 70px #30201938;
+}
+.dialog::backdrop {
+	background: #30242166;
+}
+.dialog h2 {
+	font-size: 21px;
+	margin: 0 0 10px;
+}
+.dialog p {
+	margin: 0 0 24px;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+.actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+.actions button {
+	padding: 9px 16px;
+}
 @media (max-width: 700px) {
 	.list {
 		display: flex;
@@ -52,8 +111,12 @@
 		flex: 0 0 72px;
 		margin: 0;
 	}
-	.slide {
+	.row {
 		flex: 0 0 112px;
+		margin-bottom: 0;
+	}
+	.slide {
+		width: 112px;
 		margin: 0;
 	}
 }

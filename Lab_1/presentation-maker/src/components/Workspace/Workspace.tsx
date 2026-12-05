@@ -1,3 +1,5 @@
+import { useAppDispatch } from '../../store/hooks.js';
+import { updateTextContent } from '../../store/slices/presentationSlice.js';
 import type { Presentation } from '../../types/presentation.js';
 import { useObjectSelection } from '../../hooks/useObjectSelection.js';
 import { useObjectDrag } from '../../hooks/useObjectDrag.js';
@@ -10,6 +12,7 @@ import styles from './Workspace.module.css';
 type WorkspaceProps = { presentation: Presentation };
 
 function Workspace({ presentation }: WorkspaceProps) {
+	const dispatch = useAppDispatch();
 	const slide = presentation.slides.find((item) => item.id === presentation.activeSlideId);
 	const { begin, cancel, ignoreClick } = useSlideGesture(presentation.activeSlideId);
 	const { selectedObjectIds, selectObject, clearSelection } = useObjectSelection(slide, ignoreClick, cancel);
@@ -27,6 +30,7 @@ function Workspace({ presentation }: WorkspaceProps) {
 				<SlidePreview slide={slide} selectedObjectIds={selectedObjectIds}
 					onObjectClick={selectObject} onObjectMouseDown={startDrag}
 					onObjectResizeStart={startResize}
+					onTextChange={(objectId, content) => dispatch(updateTextContent({ slideId: slide.id, objectId, content }))}
 					onBackgroundClick={clearSelection} />
 			</section>
 			<SlideProperties slide={slide}
