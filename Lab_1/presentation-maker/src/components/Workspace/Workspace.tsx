@@ -1,3 +1,6 @@
+import { useCallback } from 'react';
+import { useSelector } from 'react-redux';
+import { getActiveSlideId } from '../../store/slices/selectors.js';
 import { useAppDispatch } from '../../store/hooks.js';
 import { updateTextContent } from '../../store/slices/presentationSlice.js';
 import type { Presentation } from '../../types/presentation.js';
@@ -12,12 +15,17 @@ import styles from './Workspace.module.css';
 type WorkspaceProps = { presentation: Presentation };
 
 function Workspace({ presentation }: WorkspaceProps) {
+	const activeSlideId = useSelector(getActiveSlideId);
 	const dispatch = useAppDispatch();
-	const slide = presentation.slides.find((item) => item.id === presentation.activeSlideId);
-	const { begin, cancel, ignoreClick } = useSlideGesture(presentation.activeSlideId);
+	const slide = presentation.slides.find((item) => item.id === activeSlideId);
+	const { begin, cancel, ignoreClick } = useSlideGesture(activeSlideId);
 	const { selectedObjectIds, selectObject, clearSelection } = useObjectSelection(slide, ignoreClick, cancel);
 	const startDrag = useObjectDrag(slide, selectedObjectIds, begin);
 	const startResize = useObjectResize(slide, selectedObjectIds, begin);
+
+	const changeText = useCallback((objectId: string, content: string) => {
+		if (activeSlideId) dispatch(updateTextContent({ slideId: activeSlideId, objectId, content }));
+	}, [activeSlideId, dispatch]);
 
 	if (!slide) {
 		return <main className={styles.empty}>Добавьте или выберите слайд.</main>;
@@ -26,11 +34,10 @@ function Workspace({ presentation }: WorkspaceProps) {
 	return (
 		<main className={styles.workspace}>
 			<section className={styles.canvas} aria-label="Рабочая область">
-				<h1>{slide.name}</h1>
 				<SlidePreview slide={slide} selectedObjectIds={selectedObjectIds}
 					onObjectClick={selectObject} onObjectMouseDown={startDrag}
 					onObjectResizeStart={startResize}
-					onTextChange={(objectId, content) => dispatch(updateTextContent({ slideId: slide.id, objectId, content }))}
+					onTextChange={changeText}
 					onBackgroundClick={clearSelection} />
 			</section>
 			<SlideProperties slide={slide}

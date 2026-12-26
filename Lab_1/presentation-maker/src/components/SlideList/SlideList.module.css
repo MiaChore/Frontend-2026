@@ -1,12 +1,39 @@
 .list {
 	min-width: 0;
+	overflow-y: auto;
+	scrollbar-width: none;
 	padding: 18px 14px;
 	background: #fffbef;
 	border-right: 1px solid var(--line);
 }
-.list > button {
-	display: flex;
+.list::-webkit-scrollbar {
+	display: none;
+}
+@media (width > 700px) {
+	.list {
+		overscroll-behavior-y: contain;
+	}
+}
+.add {
+	display: grid;
+	place-items: center;
+	width: calc(100% - 14px);
+	aspect-ratio: 16 / 9;
+	padding: 0;
 	margin-inline: auto;
+	border: 2px dashed #b79858;
+	border-radius: 9px;
+	background: #fff6db;
+	color: #916520;
+	cursor: pointer;
+	transition: background-color 180ms ease, border-color 180ms ease;
+}
+.add:hover, .add:focus-visible {
+	background: #ffedb4;
+	border-color: var(--accent);
+}
+.add:active {
+	background: #ffe295;
 }
 .list h2 {
 	font-size: 14px;
@@ -25,78 +52,96 @@
 	cursor: pointer;
 }
 .slideLabel {
-	display: block;
-	text-align: left;
-	font-size: 12px;
-	padding: 7px 0 0;
-	border: 0;
-	background: transparent;
-	overflow-wrap: anywhere;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	gap: 6px;
+	margin: 7px 3px 4px;
+	color: #51493e;
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: -.015em;
 }
-.active .slideLabel {
-	margin-right: 54px;
-	min-height: 24px;
-	align-content: center;
+.slideLabel span {
+	min-width: 22px;
+	padding: 3px 5px;
+	border-radius: 8px;
+	background: #eee8dd;
+	color: #655b4c;
+	font-size: 12px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+}
+.active + .slideLabel span {
+	background: #ffda70;
+	color: #543509;
+}
+.active + .slideLabel input {
+	font-weight: 600;
+	color: var(--ink);
+}
+.slideLabel input {
+	min-width: 0;
+	width: 100%;
+	height: 30px;
+	padding: 0 7px;
+	border: 0;
+	border-radius: 9px;
+	background: transparent;
+	color: inherit;
+	letter-spacing: inherit;
+	text-overflow: ellipsis;
+	caret-color: var(--accent);
+}
+.slideLabel input:hover {
+	background: #f4eddd;
+}
+.slideLabel input:focus {
+	background: white;
+	outline: 2px solid var(--accent);
+	outline-offset: -2px;
+	box-shadow: 0 2px 6px #70460b12;
+	text-overflow: clip;
+}
+.slideLabel input::selection {
+	background: #ffe6a3;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.slideLabel input {
+		transition: background-color 160ms ease, box-shadow 160ms ease;
+	}
+}
+.slide[draggable="true"] {
+	cursor: grab;
+	user-select: none;
+}
+.slide > * {
+	pointer-events: none;
+}
+.slide[data-dragging="true"] {
+	opacity: .45;
 }
 .active {
-	border-color: var(--accent);
-	background: #ffecab;
+	background: #ffebac;
 }
-.hint {
-	font-size: 12px;
-	color: #626f83;
-	line-height: 1.5;
-}
-
 .row {
+	min-width: 0;
 	position: relative;
-	margin-bottom: 12px;
+	padding-bottom: 12px;
 }
-.arrows {
+.row[data-drop]::after {
+	content: '';
 	position: absolute;
-	right: 7px;
-	bottom: 7px;
-	display: flex;
-	gap: 2px;
+	pointer-events: none;
+	inset: -8px 0 auto;
+	height: 4px;
+	background: var(--accent);
+	border-radius: 4px;
 }
-.arrows button {
-	width: 24px;
-	height: 24px;
-	padding: 0;
-	font-size: 15px;
-}
-.arrows button:disabled {
-	opacity: .38;
-	cursor: default;
-}
-.dialog {
-	width: min(390px, calc(100% - 32px));
-	padding: 26px;
-	border: 1px solid var(--line);
-	border-radius: 18px;
-	color: var(--ink);
-	background: white;
-	box-shadow: 0 20px 70px #30201938;
-}
-.dialog::backdrop {
-	background: #30242166;
-}
-.dialog h2 {
-	font-size: 21px;
-	margin: 0 0 10px;
-}
-.dialog p {
-	margin: 0 0 24px;
-	line-height: 1.5;
-	overflow-wrap: anywhere;
-}
-.actions {
-	display: flex;
-	justify-content: flex-end;
-	gap: 8px;
-}
-.actions button {
-	padding: 9px 16px;
+.row[data-drop="after"]::after {
+	top: auto;
+	bottom: 4px;
 }
 @media (max-width: 700px) {
 	.list {
@@ -107,13 +152,26 @@
 		padding: 10px;
 		border-bottom: 1px solid var(--line);
 	}
-	.list h2, .hint {
+	.list h2 {
 		flex: 0 0 72px;
 		margin: 0;
 	}
 	.row {
 		flex: 0 0 112px;
-		margin-bottom: 0;
+		padding-bottom: 0;
+	}
+	.row[data-drop]::after {
+		inset: 0 auto 0 -6px;
+		width: 4px;
+		height: auto;
+	}
+	.row[data-drop="after"]::after {
+		left: auto;
+		right: -6px;
+	}
+	.add {
+		flex: 0 0 98px;
+		width: 98px;
 	}
 	.slide {
 		width: 112px;

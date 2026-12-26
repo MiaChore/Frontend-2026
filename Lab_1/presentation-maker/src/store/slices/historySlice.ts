@@ -7,6 +7,7 @@ interface HistoryState {
 	past: Presentation[];
 	future: Presentation[];
 	lastGesture: string | null;
+	saved?: Presentation;
 }
 
 const initialState: HistoryState = { past: [], future: [], lastGesture: null };
@@ -15,7 +16,11 @@ const historySlice = createSlice({
 	name: 'history',
 	initialState,
 	reducers: {
-		pushHistory(state, action: PayloadAction<{ previous: Presentation; gesture: string | null }>) {
+		pushHistory(state, action: PayloadAction<Presentation | { previous: Presentation; gesture: string | null }>) {
+			if ('slides' in action.payload) {
+				state.saved = action.payload;
+				return;
+			}
 			const { previous, gesture } = action.payload;
 			if (gesture === null || gesture !== state.lastGesture) state.past.push(previous);
 			state.future = [];

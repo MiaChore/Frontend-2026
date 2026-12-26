@@ -28,6 +28,13 @@
 	align-items: center;
 	gap: 6px;
 }
+.sizeControls button {
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	flex-shrink: 0;
+	font-size: 18px;
+}
 .sizeInput {
 	width: 80px;
 	appearance: textfield;

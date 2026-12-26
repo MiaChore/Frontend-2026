@@ -1,3 +1,5 @@
+import { useSelector } from 'react-redux';
+import { getActiveSlideId } from '../../store/slices/selectors.js';
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { Presentation } from '../../types/presentation.js';
@@ -8,8 +10,9 @@ import styles from './PreviewOverlay.module.css';
 type PreviewOverlayProps = { presentation: Presentation; onClose: () => void };
 
 function PreviewOverlay({ presentation, onClose }: PreviewOverlayProps) {
+	const activeSlideId = useSelector(getActiveSlideId);
 	const [index, setIndex] = useState(() => Math.max(0,
-		presentation.slides.findIndex((slide) => slide.id === presentation.activeSlideId),
+		presentation.slides.findIndex((slide) => slide.id === activeSlideId),
 	));
 	const slide = presentation.slides[index];
 	const overlay = document.getElementById('overlay');

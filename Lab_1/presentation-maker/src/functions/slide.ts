@@ -18,21 +18,7 @@ function addSlide(presentation: Presentation, slideName?: string): Presentation 
 function removeSlides(presentation: Presentation, slideIds: string[]): Presentation {
 	const remainingSlides = presentation.slides.filter((slide) => !slideIds.includes(slide.id));
 
-	const activeSlideWasDeleted = presentation.activeSlideId !== null && slideIds.includes(presentation.activeSlideId);
-
-	if (activeSlideWasDeleted) {
-		return {
-			...presentation,
-			slides: remainingSlides,
-			activeSlideId: remainingSlides[0]?.id || null
-		};
-	} else {
-		return {
-			...presentation,
-			slides: remainingSlides,
-			activeSlideId: presentation.activeSlideId
-		};
-	}
+	return { ...presentation, slides: remainingSlides };
 }
 
 function moveSlide(presentation: Presentation, slideId: string, newIndex: number): Presentation {
@@ -50,17 +36,6 @@ function moveSlide(presentation: Presentation, slideId: string, newIndex: number
 	return {
 		...presentation,
 		slides: slides
-	}
-}
-
-function setActiveSlide(presentation: Presentation, slideId: string): Presentation {
-	const activeSlide = presentation.slides.find((slide) => slide.id === slideId);
-	if (!activeSlide) {
-		throw new Error("Слайд с таким идентификатором не найден");
-	}
-	return {
-		...presentation,
-		activeSlideId: slideId
 	}
 }
 
@@ -112,4 +87,4 @@ function clearSlideBackground(slide: Slide): Slide {
 	}
 }
 
-export { addSlide, removeSlides, moveSlide, setActiveSlide, duplicateSlide, setSlideBackgroundColor, setSlideBackgroundImage, setSlideBackgroundGradient, clearSlideBackground };
+export { addSlide, removeSlides, moveSlide, duplicateSlide, setSlideBackgroundColor, setSlideBackgroundImage, setSlideBackgroundGradient, clearSlideBackground };

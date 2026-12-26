@@ -3,7 +3,6 @@ import type { Slide } from '../types/slide.js';
 import { moveObject, removeObject, resizeObject } from './objects.js';
 
 function changeSlide(model: Presentation, slideId: string, change: (slide: Slide) => Slide): Presentation {
-	if (model.activeSlideId !== slideId) return model;
 	return { ...model, slides: model.slides.map((slide) => slide.id === slideId ? change(slide) : slide) };
 }
 

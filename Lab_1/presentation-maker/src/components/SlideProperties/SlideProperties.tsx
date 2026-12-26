@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+import { nanoid } from '@reduxjs/toolkit';
 import { useAppDispatch } from '../../store/hooks.js';
 import { addTextObject, clearSlideBackground, setSlideBackgroundColor } from '../../store/slices/presentationSlice.js';
 import type { Slide } from '../../types/slide.js';
@@ -16,6 +18,7 @@ type SlidePropertiesProps = {
 
 function SlideProperties({ slide, selectedObject, hasSelectedObjects }: SlidePropertiesProps) {
 	const dispatch = useAppDispatch();
+	const colorGesture = useRef<string | undefined>(undefined);
 
 	function addText(): void {
 		dispatch(addTextObject({
@@ -37,7 +40,10 @@ function SlideProperties({ slide, selectedObject, hasSelectedObjects }: SlidePro
 							<label className={styles.field}>
 								Цвет фона
 								<TextInput type="color" value={slide.background.type === 'color' ? slide.background.color : '#ffffff'}
-									onChange={(color) => dispatch(setSlideBackgroundColor({ slideId: slide.id, color }))} />
+									onClick={() => { colorGesture.current = nanoid(); }}
+									onChange={(color) => dispatch(setSlideBackgroundColor({
+										slideId: slide.id, color, gesture: colorGesture.current,
+									}))} />
 							</label>
 							<ImageUploadButton slideId={slide.id} mode="background" />
 						</>

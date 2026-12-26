@@ -1,0 +1,25 @@
+.toast {
+	position: fixed;
+	bottom: 24px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 200;
+	max-width: 90vw;
+	max-height: 45vh;
+	overflow: auto;
+	white-space: pre-line;
+	padding: 14px 22px;
+	border-radius: 12px;
+	color: white;
+	background: var(--ink);
+	box-shadow: 0 6px 24px #0002;
+}
+.error {
+	background: #922f20;
+}
+.success {
+	background: #266445;
+}
+.info {
+	background: var(--ink);
+}

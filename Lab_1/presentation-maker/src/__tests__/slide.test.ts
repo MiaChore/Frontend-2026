@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { createPresentation, addSlide, removeSlides, moveSlide,
-	setSlideBackgroundColor, clearSlideBackground, setActiveSlide, duplicateSlide, setSlideBackgroundImage, setSlideBackgroundGradient,
+	setSlideBackgroundColor, clearSlideBackground, duplicateSlide, setSlideBackgroundImage, setSlideBackgroundGradient,
 	generateId} from '../index.js';
 
 describe('Удаление слайдов', () => {
@@ -91,17 +91,6 @@ describe('Очистка фона', () => {
 			type: 'color',
 			color: 'blue',
 		});
-	});
-});
-
-describe('Выбор активного слайда', () => {
-	it('Должен переключать активный слайд в презентации', () => {
-		const presentation = createPresentation('Моя презентация');
-		const withSecondSlide = addSlide(presentation);
-		const withThirdSlide = addSlide(withSecondSlide);
-		expect(withThirdSlide.activeSlideId).toBe(withThirdSlide.slides[0].id);
-		const updatedPresentation = setActiveSlide(withThirdSlide, withThirdSlide.slides[2].id);
-		expect(updatedPresentation.activeSlideId).toBe(withThirdSlide.slides[2].id);
 	});
 });
 

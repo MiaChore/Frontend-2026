@@ -36,6 +36,6 @@ describe('Добавление слайда', () => {
 		expect(presentation.slides).toHaveLength(1);
 		expect(updatedPresentation.slides).toHaveLength(2);
 		expect(updatedPresentation.slides[1]).toBeDefined();
-		expect(updatedPresentation.activeSlideId).toBe(firstSlideId);
+		expect(updatedPresentation.slides[0].id).toBe(firstSlideId);
 	});
 });

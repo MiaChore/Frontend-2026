@@ -1,6 +1,8 @@
 import { useAppDispatch } from '../../store/hooks.js';
 import { addImageObject, setSlideBackgroundImage } from '../../store/slices/presentationSlice.js';
-import { useCallback, useRef } from 'react';
+import { uploadSlideImage } from '../../services/storage.js';
+import { setToast, startUpload, finishUpload } from '../../store/slices/uiSlice.js';
+import { useCallback, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { Button } from '../Button/Button.js';
 import styles from './ImageUploadButton.module.css';
@@ -14,29 +16,26 @@ function ImageUploadButton({ slideId, mode = 'object' }: ImageUploadButtonProps)
 	const dispatch = useAppDispatch();
 	const inputRef = useRef<HTMLInputElement>(null);
 
-	const handleFileChange = useCallback((event: ChangeEvent<HTMLInputElement>): void => {
+	const [loading, setLoading] = useState(false);
+	const handleFileChange = useCallback(async (event: ChangeEvent<HTMLInputElement>) => {
 		const file = event.currentTarget.files?.[0];
 		event.currentTarget.value = '';
 		if (!file || !slideId) return;
-
-		if (!file.type.startsWith('image/')) {
-			window.alert('Выберите файл изображения.');
-			return;
-		}
-
-		const reader = new FileReader();
-		reader.onerror = () => window.alert('Не удалось прочитать изображение. Попробуйте другой файл.');
-		reader.onload = () => {
-			const imageUrl = reader.result;
-			if (typeof imageUrl !== 'string') return;
-
+		setLoading(true);
+		dispatch(startUpload());
+		try {
+			const imageUrl = await uploadSlideImage(file);
 			if (mode === 'background') {
 				dispatch(setSlideBackgroundImage({ slideId, imageUrl }));
 			} else {
 				dispatch(addImageObject({ slideId, imageUrl, x: 200, y: 150, width: 300, height: 200 }));
 			}
-		};
-		reader.readAsDataURL(file);
+		} catch (err) {
+			dispatch(setToast({ message: (err as Error).message, type: 'error' }));
+		} finally {
+			dispatch(finishUpload());
+			setLoading(false);
+		}
 	}, [slideId, mode, dispatch]);
 
 	return (
@@ -46,8 +45,8 @@ function ImageUploadButton({ slideId, mode = 'object' }: ImageUploadButtonProps)
 					strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
 					<path d="m8 13 7-7a3 3 0 0 1 4.2 4.2l-9 9a5 5 0 0 1-7.1-7.1l9-9M7 15l8-8" />
 				</svg>
-			)} text={mode === 'background' ? 'Добавить фоновое изображение' : 'Добавить изображение'} onClick={() => {
-				if (slideId) inputRef.current?.click();
+			)} text={loading ? 'Загрузка…' : mode === 'background' ? 'Добавить фоновое изображение' : 'Добавить изображение'} onClick={() => {
+				if (slideId && !loading) inputRef.current?.click();
 			}} />
 			<input ref={inputRef} type="file" accept="image/*" hidden
 				aria-label={mode === 'background' ? 'Выбор фонового изображения' : 'Выбор изображения'} onChange={handleFileChange} />

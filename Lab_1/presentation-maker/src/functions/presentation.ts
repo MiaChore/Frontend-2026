@@ -1,3 +1,4 @@
+import { PresentationSchema } from '../schemas/presentation.js';
 import type { Presentation } from '../types/presentation.js';
 import { generateId } from '../index.js';
 
@@ -14,7 +15,6 @@ function createPresentation(name: string): Presentation {
 				objects: [],
 			}
 		],
-		activeSlideId: firstSlideId,
 	};
 }
 
@@ -30,7 +30,7 @@ function savePresentation(presentation: Presentation): string {
 }
 
 function loadPresentation(json: string): Presentation {
-	return JSON.parse(json) as Presentation
+	return PresentationSchema.parse(JSON.parse(json))
 }
 
 export { createPresentation, updatePresentationName, savePresentation, loadPresentation };

@@ -20,8 +20,12 @@
 	font: inherit;
 	line-height: inherit;
 	resize: none;
+	scrollbar-width: none;
 	user-select: text;
 	outline: 0;
+}
+.editor::-webkit-scrollbar {
+	display: none;
 }
 .selection {
 	fill: none;

@@ -7,7 +7,7 @@ import type { Slide } from '../../types/slide.js';
 import { updatePresentationName as updateNameFn } from '../../functions/presentation.js';
 import {
 	addSlide as addSlideFn, removeSlides as removeSlidesFn, moveSlide as moveSlideFn,
-	duplicateSlide as duplicateSlideFn, setActiveSlide as setActiveSlideFn,
+	duplicateSlide as duplicateSlideFn,
 	setSlideBackgroundColor as setBgColorFn, setSlideBackgroundImage as setBgImageFn,
 	setSlideBackgroundGradient as setBgGradientFn, clearSlideBackground as clearBgFn,
 } from '../../functions/slide.js';
@@ -50,20 +50,23 @@ const presentationSlice = createSlice({
 	reducers: {
 		setPresentation(state, action: PayloadAction<Presentation>) {
 			const activeSlideId = action.payload.slides[0]?.id ?? null;
-			state.presentation = { ...action.payload, activeSlideId };
+			state.isPreviewMode = false;
+			state.presentation = action.payload;
 			state.activeSlideId = activeSlideId;
 			state.selectedObjectIds = [];
 		},
 		restorePresentation(state, action: PayloadAction<Presentation>) {
 			const presentation = action.payload;
 			state.presentation = presentation;
-			state.activeSlideId = presentation.activeSlideId;
-			const active = presentation.slides.find((slide) => slide.id === presentation.activeSlideId);
+			const active = presentation.slides.find(slide => slide.id === state.activeSlideId) ?? presentation.slides[0];
+			state.activeSlideId = active?.id ?? null;
 			state.selectedObjectIds = state.selectedObjectIds.filter((id) => active?.objects.some((object) => object.id === id));
 		},
 		setActiveSlide(state, action: PayloadAction<string>) {
 			if (!state.presentation) return;
-			state.presentation = setActiveSlideFn(state.presentation, action.payload);
+			if (!state.presentation.slides.some(slide => slide.id === action.payload)) {
+				throw new Error('Слайд с таким идентификатором не найден');
+			}
 			state.activeSlideId = action.payload;
 			state.selectedObjectIds = [];
 		},
@@ -86,22 +89,24 @@ const presentationSlice = createSlice({
 			if (!state.presentation) return;
 			const updated = addSlideFn(state.presentation, action.payload.slideName);
 			const activeSlideId = updated.slides[updated.slides.length - 1].id;
-			state.presentation = { ...updated, activeSlideId };
+			state.presentation = updated;
 			state.activeSlideId = activeSlideId;
 			state.selectedObjectIds = [];
 		},
 		removeSlides(state, action: PayloadAction<{ slideIds: string[] }>) {
 			if (!state.presentation) return;
 			const updated = removeSlidesFn(state.presentation, action.payload.slideIds);
-			if (state.activeSlideId !== updated.activeSlideId) state.selectedObjectIds = [];
-			state.activeSlideId = updated.activeSlideId;
+			if (!updated.slides.some(slide => slide.id === state.activeSlideId)) {
+				state.activeSlideId = updated.slides[0]?.id ?? null;
+				state.selectedObjectIds = [];
+			}
 			state.presentation = updated;
 		},
 		moveSelectedObjects(state, action: PayloadAction<Parameters<typeof moveGroup>[1] & { gesture: string }>) {
-			if (state.presentation) state.presentation = moveGroup(state.presentation, action.payload);
+			if (state.presentation && state.activeSlideId === action.payload.slideId) state.presentation = moveGroup(state.presentation, action.payload);
 		},
 		resizeSelectedObject(state, action: PayloadAction<Parameters<typeof resizeOne>[1] & { gesture: string }>) {
-			if (state.presentation) state.presentation = resizeOne(state.presentation, action.payload);
+			if (state.presentation && state.activeSlideId === action.payload.slideId) state.presentation = resizeOne(state.presentation, action.payload);
 		},
 		removeSelectedObjects(state, action: PayloadAction<Parameters<typeof removeGroup>[1]>) {
 			if (!state.presentation || state.activeSlideId !== action.payload.slideId) return;
@@ -115,6 +120,10 @@ const presentationSlice = createSlice({
 		duplicateSlide(state, action: PayloadAction<{ slideId: string }>) {
 			if (!state.presentation) return;
 			state.presentation = duplicateSlideFn(state.presentation, action.payload.slideId);
+		},
+		updateSlideName(state, action: PayloadAction<SlideParams<{ name: string }>>) {
+			const { slideId, name } = action.payload;
+			changeSlide(state, slideId, slide => ({ ...slide, name }));
 		},
 		updatePresentationName(state, action: PayloadAction<string>) {
 			if (!state.presentation) return;
@@ -132,14 +141,14 @@ const presentationSlice = createSlice({
 		resizeObject(state, action: PayloadAction<SlideParams<Parameters<typeof resizeObjFn>[1]>>) {
 			changeSlide(state, action.payload.slideId, (slide) => resizeObjFn(slide, action.payload));
 		},
-		updateTextObjectStyle(state, action: PayloadAction<SlideParams<Parameters<typeof updateTextStyleFn>[1]>>) {
+		updateTextObjectStyle(state, action: PayloadAction<SlideParams<Parameters<typeof updateTextStyleFn>[1] & { gesture?: string }>>) {
 			changeSlide(state, action.payload.slideId, (slide) => updateTextStyleFn(slide, action.payload));
 		},
 		updateTextContent(state, action: PayloadAction<SlideParams<{ objectId: string; content: string }>>) {
 			const { slideId, objectId, content } = action.payload;
 			changeSlide(state, slideId, (slide) => updateTextContentFn(slide, objectId, content));
 		},
-		setSlideBackgroundColor(state, action: PayloadAction<SlideParams<{ color: string }>>) {
+		setSlideBackgroundColor(state, action: PayloadAction<SlideParams<{ color: string; gesture?: string }>>) {
 			changeSlide(state, action.payload.slideId, (slide) => setBgColorFn(slide, action.payload.color));
 		},
 		setSlideBackgroundImage(state, action: PayloadAction<SlideParams<{ imageUrl: string }>>) {
@@ -164,7 +173,7 @@ const presentationSlice = createSlice({
 export type { PresentationState };
 export const {
 	setPresentation, restorePresentation, setActiveSlide, toggleSelectObject, clearSelection, setPreviewMode,
-	addSlide, removeSlides, moveSlide, duplicateSlide, updatePresentationName,
+	addSlide, removeSlides, moveSlide, duplicateSlide, updateSlideName, updatePresentationName,
 	moveSelectedObjects, resizeSelectedObject, removeSelectedObjects,
 	addTextObject, addImageObject, removeObject, moveObject, resizeObject, updateTextObjectStyle,
 	updateTextContent,

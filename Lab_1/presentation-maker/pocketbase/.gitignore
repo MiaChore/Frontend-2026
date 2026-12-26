@@ -1,0 +1,7 @@
+pb_data/
+pb_hooks/
+*.exe
+*.zip
+CHANGELOG.md
+LICENSE.md
+admin.local.txt

@@ -17,6 +17,14 @@
 }
 .interactive {
 	user-select: none;
+	box-shadow: 0 8px 26px #47372c15;
+}
+.interactive:focus:not(:focus-visible) {
+	outline: none;
+}
+.interactive:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 4px;
 }
 .resizeHandle {
 	position: absolute;

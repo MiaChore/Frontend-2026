@@ -1,0 +1,28 @@
+.thumbnail {
+	position: relative;
+	width: 120px;
+	border: 1px solid var(--line);
+	border-radius: 9px;
+	overflow: hidden;
+}
+.slideCount {
+	position: absolute;
+	right: 5px;
+	bottom: 5px;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 3px 7px;
+	border-radius: 999px;
+	background: #24242cdb;
+	color: white;
+	box-shadow: inset 0 0 0 1px #ffffff38, 0 1px 4px #0002;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.25;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.slideCount svg {
+	color: #ffdf85;
+}
